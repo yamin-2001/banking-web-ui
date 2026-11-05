@@ -38,6 +38,12 @@ function formatDate(iso) {
   return isNaN(d) ? "" : d.toLocaleString();
 }
 
+function balanceText(account) {
+  return account.balanceAvailable === false
+      ? "balance unavailable"
+      : formatMoney(account.balance, account.currency);
+}
+
 function makeEl(tag, className, text) {
   const e = document.createElement(tag);
   if (className) e.className = className;
